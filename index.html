@@ -17,14 +17,16 @@
 <script>
 (async()=>{
  try{
-  const response=await fetch('./app.bundle.gz',{cache:'no-cache'});
-  if(!response.ok) throw new Error('تعذر تحميل ملفات المنصة');
-  if(!('DecompressionStream' in window)) throw new Error('يُرجى استخدام إصدار حديث من Google Chrome');
-  const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
+  const files=['intro-01.txt','intro-02.txt','intro-03.txt','intro-04a.txt','intro-04b.txt','intro-04c.txt','intro-04d.txt',...Array.from({length:11},(_,i)=>'bundle-'+String(i+2).padStart(2,'0')+'.txt')];
+  const parts=await Promise.all(files.map(async file=>{const r=await fetch('./'+file,{cache:'no-cache'});if(!r.ok)throw new Error('تعذر تحميل ملفات المنصة: '+file);return r.text()}));
+  const binary=atob(parts.join(''));
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  if(!('DecompressionStream' in window))throw new Error('حدّث Google Chrome إلى إصدار حديث');
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
   const html=await new Response(stream).text();
   document.open();document.write(html);document.close();
  }catch(error){
-  document.body.innerHTML='<main class="loading"><h2>تعذر فتح المنصة</h2><p>'+String(error.message||error)+'</p><p>حدّث Google Chrome ثم أعد المحاولة.</p></main>';
+  document.body.innerHTML='<main class="loading"><h2>تعذر فتح المنصة</h2><p>'+String(error.message||error)+'</p><p>تحقق من اتصال الإنترنت ثم حدّث Google Chrome.</p></main>';
  }
 })();
 </script></body></html>
