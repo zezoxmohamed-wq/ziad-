@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b22">
+<meta name="description" content="منصة طلاب البكالوريا - زياد محمد">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>منصة طلاب البكالوريا | زياد محمد</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 18% 10%,#14347d,#080c24 55%,#030611);color:#fff;font-family:Tahoma,Arial,sans-serif}.loading{padding:28px;text-align:center}.orb{width:52px;height:52px;border:4px solid #36518c;border-top-color:#50dcff;border-radius:50%;margin:0 auto 18px;animation:spin .8s linear infinite}p{color:#b8c8ef}@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body><main class="loading"><div class="orb"></div><h2>منصة طلاب البكالوريا</h2><p>جارٍ تجهيز المنصة...</p></main>
+<script>
+(async()=>{
+ try{
+  const response=await fetch('./app.bundle.gz',{cache:'no-cache'});
+  if(!response.ok) throw new Error('تعذر تحميل ملفات المنصة');
+  if(!('DecompressionStream' in window)) throw new Error('يُرجى استخدام إصدار حديث من Google Chrome');
+  const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
+  const html=await new Response(stream).text();
+  document.open();document.write(html);document.close();
+ }catch(error){
+  document.body.innerHTML='<main class="loading"><h2>تعذر فتح المنصة</h2><p>'+String(error.message||error)+'</p><p>حدّث Google Chrome ثم أعد المحاولة.</p></main>';
+ }
+})();
+</script></body></html>
