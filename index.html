@@ -25,9 +25,31 @@ footer{border-top:1px solid #1557ae;margin-top:28px;padding:18px 0;color:#aebfe0
 .programmers{margin:30px 0 12px}.programmer-card{display:flex;align-items:center;gap:22px;padding:22px;border:1px solid #2685ef;border-radius:22px;background:linear-gradient(125deg,#103779,#071638);box-shadow:0 12px 28px #0003}.programmer-avatar{width:112px;height:112px;flex:0 0 112px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#167be9,#071c4c);border:2px solid #4abaff;font-size:58px;overflow:hidden}.programmer-copy{flex:1}.programmer-copy h3{font-size:23px;margin:0 0 3px}.programmer-role{color:#62caff;font-weight:800;margin:0 0 10px}.programmer-copy p{color:#d1def5;margin:0 0 12px;line-height:1.9}.skill-tags{display:flex;gap:8px;flex-wrap:wrap}.skill-tags span{font-size:12px;padding:5px 11px;border:1px solid #347bcb;border-radius:20px;background:#09285b;color:#d9eaff}
 .bot-answer{margin-top:12px;padding:11px 13px;border-radius:14px;background:#081b43;border:1px solid #1d5ba9;color:#d9e8ff;font-size:13px;line-height:1.9;white-space:pre-wrap;max-height:220px;overflow:auto}.chat-form{margin-top:10px}.chat-note{line-height:1.7}
 @media(max-width:620px){.programmer-card{flex-direction:column;text-align:center;padding:17px}.programmer-avatar{width:92px;height:92px;flex-basis:92px;font-size:48px}.programmer-copy h3{font-size:20px}.skill-tags{justify-content:center}}
+
+/* Welcome entrance */
+.welcome-screen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 75% 25%,#1454a8 0,transparent 45%),linear-gradient(135deg,#02091f,#071b4b 60%,#03102d);overflow:hidden;transition:opacity .75s ease,visibility .75s ease}
+.welcome-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-content{width:min(760px,100%);text-align:center;padding:clamp(25px,5vw,55px);border:1px solid #3b9cff88;border-radius:30px;background:linear-gradient(145deg,#102e68df,#061438eF);box-shadow:0 25px 90px #0008,0 0 45px #087cff33;animation:welcomeSlide .95s cubic-bezier(.2,.8,.2,1) both}
+.welcome-kicker{display:inline-block;padding:7px 17px;border:1px solid #43baff88;border-radius:30px;color:#8bdcff;background:#0b3970;font-size:13px;font-weight:800;margin-bottom:18px}
+.welcome-content h1{font-size:clamp(30px,6vw,52px);margin:0 0 12px;font-weight:900}.welcome-content h1 span{color:#48c5ff;text-shadow:0 0 24px #168dff88}
+.welcome-content p{color:#d0e2ff;line-height:2;font-size:clamp(14px,2vw,17px);max-width:580px;margin:0 auto 25px}
+.welcome-open{border:0;border-radius:30px;padding:13px 34px;background:linear-gradient(110deg,#159cff,#0752d8);color:white;font:800 16px 'Cairo',sans-serif;cursor:pointer;box-shadow:0 8px 28px #087cff66;transition:transform .2s,box-shadow .2s}.welcome-open:hover{transform:translateY(-3px);box-shadow:0 12px 34px #087cff99}
+.welcome-decor{position:absolute;color:#52c7ff;opacity:.45;font-size:clamp(25px,5vw,55px);animation:floatGlow 4s ease-in-out infinite}.welcome-decor.one{top:12%;right:12%}.welcome-decor.two{bottom:14%;left:12%;animation-delay:1s}.welcome-decor.three{top:22%;left:19%;animation-delay:2s}
+@keyframes welcomeSlide{from{opacity:0;transform:translateX(110px) scale(.96)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes floatGlow{0%,100%{transform:translateY(0) rotate(0);opacity:.3}50%{transform:translateY(-16px) rotate(12deg);opacity:.8}}
+@media(prefers-reduced-motion:reduce){.welcome-content,.welcome-decor{animation:none}.welcome-screen,.welcome-open{transition:none}}
 </style>
 </head>
 <body>
+<div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+<span class="welcome-decor one">✦</span><span class="welcome-decor two">✧</span><span class="welcome-decor three">🎓</span>
+<div class="welcome-content">
+<div class="welcome-kicker">💙 رحلتك نحو التفوق تبدأ هنا</div>
+<h1 id="welcomeTitle">أهلًا بيك في <span>منصة البكالوريا</span></h1>
+<p>مساحتك للتعلّم والتطوير وتحقيق أحلامك. هنا هتلاقي التشجيع والأدوات اللي تساعدك تنظم مذاكرتك وتقرّب كل يوم من هدفك. شد حيلك، نجاحك يستاهل! ✨</p>
+<button class="welcome-open" id="welcomeOpen">افتح المنصة　➜</button>
+</div>
+</div>
 <header><div class="wrap nav">
 <a class="brand" href="#"><span class="brand-icon">🎓</span><span>منصة البكالوريا<small>معًا نحو النجاح</small></span></a>
 <nav class="links"><a href="#home">⌂ الرئيسية</a><a href="#subjects">▣ المواد</a><a href="#tools">✦ التحفيزات</a><a href="#tools">▤ الملخصات</a><a href="#chat">◉ الدردشة</a><a href="#programmers">👨‍💻 المبرمجون</a></nav>
@@ -76,6 +98,28 @@ footer{border-top:1px solid #1557ae;margin-top:28px;padding:18px 0;color:#aebfe0
 </main>
 <footer><div class="wrap foot"><div class="social"><span>▶</span><span>➤</span><span>◉</span></div><div>© منصة البكالوريا - جميع الحقوق محفوظة ❤️</div><div>⭐ معًا نحو النجاح</div></div></footer>
 <script>
-let remaining=1500, interval=null;const clock=document.getElementById('clock');function render(){clock.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}document.getElementById('start').onclick=()=>{if(interval)return;interval=setInterval(()=>{if(remaining>0){remaining--;render()}else{clearInterval(interval);interval=null;document.getElementById('chatNote').textContent='أحسنت! انتهت جلسة التركيز، خذ استراحة قصيرة.'}},1000)};document.getElementById('pause').onclick=()=>{clearInterval(interval);interval=null};document.getElementById('reset').onclick=()=>{clearInterval(interval);interval=null;remaining=1500;render()};document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const input=e.target.querySelector('input');const q=input.value.trim().toLowerCase();let a='سؤالك مهم! أقدر أساعدك في معلومات المنصة والمذاكرة وأساسيات البرمجة. لكن الإجابة عن أي سؤال مفتوح بدقة تحتاج ربط خدمة ذكاء اصطناعي بمفتاح API آمن على خادم؛ المساعد الحالي يعمل بإجابات محلية جاهزة.';if(/مرحبا|السلام|اهلا|أهلا/.test(q))a='أهلًا بيك في منصة البكالوريا 💙 قولّي محتاج مساعدة في إيه؟';else if(/زياد|المبرمج|backend|باك.?اند/.test(q))a='زياد محمد هو مطوّر Back-End ومهتم بمنطق الأنظمة، قواعد البيانات، وواجهات API وحل المشكلات. تقدر تشوف قسم المبرمجين أعلى الصفحة.';else if(/مذاكر|تنظيم|وقت|تركيز/.test(q))a='جرّب نظام 25 دقيقة مذاكرة ثم 5 دقائق راحة. حدّد هدفًا صغيرًا قبل كل جلسة، وابعد المشتتات، وراجع ما أنجزته في النهاية.';else if(/رياض|فيزياء|كيمياء|عربي|جغرافيا|مادة|مواد/.test(q))a='اختار المادة من قسم المواد، وحدّد الدرس المطلوب. اكتب سؤالك مع اسم الدرس عشان أوجّهك بشكل أفضل. المحتوى التفصيلي للدروس يحتاج إضافته للمنصة.';else if(/html|css|javascript|برمج|api|قاعدة بيانات|database/.test(q))a='في البرمجة: HTML لبناء هيكل الصفحة، وCSS لتنسيقها، وJavaScript لإضافة التفاعل. والـ Back-End مسؤول عن منطق التطبيق والتعامل مع قواعد البيانات وواجهات API.';document.getElementById('botAnswer').textContent=a;e.target.reset()};document.getElementById('chatNote').textContent='تم استلام سؤالك في النموذج التجريبي. ربط البوت يحتاج إعداد خدمة ذكاء اصطناعي.';e.target.reset()};
+let remaining=1500, interval=null;
+const clock=document.getElementById('clock');
+function render(){clock.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+document.getElementById('start').onclick=()=>{if(interval)return;interval=setInterval(()=>{if(remaining>0){remaining--;render()}else{clearInterval(interval);interval=null;document.getElementById('chatNote').textContent='أحسنت! انتهت جلسة التركيز، خذ استراحة قصيرة.'}},1000)};
+document.getElementById('pause').onclick=()=>{clearInterval(interval);interval=null};
+document.getElementById('reset').onclick=()=>{clearInterval(interval);interval=null;remaining=1500;render()};
+document.getElementById('chatForm').onsubmit=e=>{
+e.preventDefault();
+const input=e.target.querySelector('input');
+const q=input.value.trim().toLowerCase();
+let a='سؤالك مهم! أقدر أساعدك في معلومات المنصة والمذاكرة وأساسيات البرمجة. لكن الإجابة عن أي سؤال مفتوح بدقة تحتاج ربط خدمة ذكاء اصطناعي بمفتاح API آمن على خادم؛ المساعد الحالي يعمل بإجابات محلية جاهزة.';
+if(/مرحبا|السلام|اهلا|أهلا/.test(q))a='أهلًا بيك في منصة البكالوريا 💙 قولّي محتاج مساعدة في إيه؟';
+else if(/زياد|المبرمج|backend|باك.?اند/.test(q))a='زياد محمد هو مطوّر Back-End ومهتم بمنطق الأنظمة، قواعد البيانات، وواجهات API وحل المشكلات. تقدر تشوف قسم المبرمجين أعلى الصفحة.';
+else if(/مذاكر|تنظيم|وقت|تركيز/.test(q))a='جرّب نظام 25 دقيقة مذاكرة ثم 5 دقائق راحة. حدّد هدفًا صغيرًا قبل كل جلسة، وابعد المشتتات، وراجع ما أنجزته في النهاية.';
+else if(/رياض|فيزياء|كيمياء|عربي|جغرافيا|مادة|مواد/.test(q))a='اختار المادة من قسم المواد، وحدّد الدرس المطلوب. اكتب سؤالك مع اسم الدرس عشان أوجّهك بشكل أفضل. المحتوى التفصيلي للدروس يحتاج إضافته للمنصة.';
+else if(/html|css|javascript|برمج|api|قاعدة بيانات|database/.test(q))a='في البرمجة: HTML لبناء هيكل الصفحة، وCSS لتنسيقها، وJavaScript لإضافة التفاعل. والـ Back-End مسؤول عن منطق التطبيق والتعامل مع قواعد البيانات وواجهات API.';
+document.getElementById('botAnswer').textContent=a;
+e.target.reset();
+};
+const welcome=document.getElementById('welcomeScreen');
+function closeWelcome(){welcome.classList.add('hide');document.body.style.overflow='';}
+document.body.style.overflow='hidden';
+document.getElementById('welcomeOpen').addEventListener('click',closeWelcome);
 </script>
 </body></html>
