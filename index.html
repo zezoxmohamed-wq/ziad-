@@ -38,11 +38,34 @@ footer{border-top:1px solid #1557ae;margin-top:28px;padding:18px 0;color:#aebfe0
 @keyframes welcomeSlide{from{opacity:0;transform:translateX(110px) scale(.96)}to{opacity:1;transform:translateX(0) scale(1)}}
 @keyframes floatGlow{0%,100%{transform:translateY(0) rotate(0);opacity:.3}50%{transform:translateY(-16px) rotate(12deg);opacity:.8}}
 @media(prefers-reduced-motion:reduce){.welcome-content,.welcome-decor{animation:none}.welcome-screen,.welcome-open{transition:none}}
+
+/* Cinematic photo-style entrance */
+.welcome-screen{background:radial-gradient(ellipse at 50% 45%,#1355a8 0,transparent 38%),radial-gradient(ellipse at 80% 15%,#0a3b88 0,transparent 35%),linear-gradient(135deg,#010718,#071b4b 58%,#020b25)}
+.welcome-screen:before,.welcome-screen:after{content:"";position:absolute;inset:-35%;pointer-events:none}
+.welcome-screen:before{background:conic-gradient(from 0deg,transparent,#1a8dff18,transparent,#43caff22,transparent);animation:welcomeSpin 22s linear infinite}
+.welcome-screen:after{inset:0;background:radial-gradient(circle at 50% 50%,transparent 25%,#010718aa 100%)}
+.welcome-content{position:relative;z-index:2;backdrop-filter:blur(16px);animation:welcomeSlide .95s cubic-bezier(.2,.8,.2,1) both}
+.welcome-photos{position:absolute;inset:0;z-index:1;pointer-events:none}
+.welcome-photo{position:absolute;width:clamp(100px,15vw,190px);aspect-ratio:4/5;border:2px solid #70caffaa;border-radius:20px;display:grid;place-items:center;font-size:clamp(42px,7vw,82px);background:linear-gradient(145deg,#1a65b8dd,#06183de8);box-shadow:0 20px 65px #0008,0 0 30px #168dff66;overflow:hidden;animation:photoDrift 5s ease-in-out infinite}
+.welcome-photo:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff20,transparent 45%,#1baaff22)}
+.welcome-photo span{position:relative;filter:drop-shadow(0 8px 14px #0008)}
+.welcome-photo.left{left:7%;top:20%;transform:rotate(-12deg);animation-delay:-1s}
+.welcome-photo.right{right:7%;bottom:15%;transform:rotate(11deg);animation-delay:-3s}
+.welcome-photo.top{right:17%;top:7%;width:clamp(75px,10vw,125px);aspect-ratio:1;transform:rotate(9deg);animation-delay:-2s}
+.welcome-screen.hide{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.08);filter:blur(12px)}
+body.site-entered header,body.site-entered main,body.site-entered footer{animation:siteReveal .85s both}
+body.site-entered main{animation-delay:.12s}
+body.site-entered footer{animation-delay:.25s}
+@keyframes welcomeSpin{to{transform:rotate(360deg)}}
+@keyframes photoDrift{0%,100%{margin-top:0;filter:brightness(.9)}50%{margin-top:-18px;filter:brightness(1.18)}}
+@keyframes siteReveal{from{opacity:0;transform:translateY(24px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(max-width:620px){.welcome-photo.left{left:-22px;top:15%;width:88px}.welcome-photo.right{right:-18px;bottom:12%;width:92px}.welcome-photo.top{right:8%;top:5%;width:62px}.welcome-content{padding:25px 18px}}
+@media(prefers-reduced-motion:reduce){.welcome-screen:before,.welcome-photo{animation:none}body.site-entered header,body.site-entered main,body.site-entered footer{animation:none}}
 </style>
 </head>
 <body>
 <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
-<span class="welcome-decor one">✦</span><span class="welcome-decor two">✧</span><span class="welcome-decor three">🎓</span>
+<div class="welcome-photos" aria-hidden="true"><div class="welcome-photo left"><span>📚</span></div><div class="welcome-photo right"><span>💻</span></div><div class="welcome-photo top"><span>🎓</span></div></div><span class="welcome-decor one">✦</span><span class="welcome-decor two">✧</span><span class="welcome-decor three">✨</span>
 <div class="welcome-content">
 <div class="welcome-kicker">💙 رحلتك نحو التفوق تبدأ هنا</div>
 <h1 id="welcomeTitle">أهلًا بيك في <span>منصة البكالوريا</span></h1>
@@ -118,7 +141,7 @@ document.getElementById('botAnswer').textContent=a;
 e.target.reset();
 };
 const welcome=document.getElementById('welcomeScreen');
-function closeWelcome(){welcome.classList.add('hide');document.body.style.overflow='';}
+function closeWelcome(){welcome.classList.add('hide');document.body.style.overflow='';document.body.classList.add('site-entered');}
 document.body.style.overflow='hidden';
 document.getElementById('welcomeOpen').addEventListener('click',closeWelcome);
 </script>
