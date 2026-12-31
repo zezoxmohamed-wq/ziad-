@@ -3,7 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title></title>
+<meta name="theme-color" content="#06143b">
+<title>منصة البكالوريا | معًا نحو النجاح</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#061338;--panel:#0a1d4c;--line:#1264df;--blue:#087cff;--cyan:#27c5ff;--white:#f5f8ff;--muted:#a9bbdf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0,#102e70 0,#061338 48%,#030b22 100%);color:var(--white);font-family:'Cairo',Tahoma,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}
+header{height:76px;border-bottom:1px solid #164b9d;background:#04102de8;display:flex;align-items:center;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:20px}.brand-icon{font-size:30px;color:#47baff}.brand small{display:block;color:#9db8e8;font-size:11px;font-weight:500}.links{display:flex;align-items:center;gap:30px;color:#d9e6ff;font-weight:700;font-size:14px}.links a:hover{color:#53caff}.profile{border:1px solid #2466bd;background:#0b2459;border-radius:18px;padding:8px 16px;font-weight:700}
+.hero{min-height:350px;display:grid;grid-template-columns:1.02fr 1fr;align-items:center;gap:36px;padding:36px 0 42px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;inset:10px 0 0;border-radius:30px;background:radial-gradient(ellipse at 25% 55%,#0758c8 0,transparent 45%),radial-gradient(ellipse at 85% 20%,#0b3a91 0,transparent 40%);z-index:-1}.hero-copy h1{font-size:clamp(34px,5vw,56px);line-height:1.35;margin:0 0 12px;font-weight:900}.hero-copy h1 span{color:#19aaff;text-shadow:0 0 22px #087cff66}.hero-copy p{color:#c4d5f5;font-size:17px;margin:0 0 25px}.primary{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(110deg,#087cff,#0753d7);border:1px solid #47baff;color:white;padding:12px 30px;border-radius:30px;font:800 16px inherit;box-shadow:0 0 25px #087cff55;cursor:pointer}.hero-art{height:275px;position:relative;display:grid;place-items:center}.orbit{width:270px;height:220px;border:3px solid #1baaff;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 35px #087cff,inset 0 0 25px #087cff55;display:grid;place-items:center}.student{font-size:118px;filter:drop-shadow(0 0 18px #2abaff);transform:rotate(18deg)}.cap{position:absolute;top:5px;right:12%;font-size:62px;filter:drop-shadow(0 0 12px #168dff)}.book-stack{position:absolute;bottom:0;left:5%;font-size:54px}.spark{position:absolute;color:#50caff;font-size:30px}.s1{top:20%;left:8%}.s2{right:8%;bottom:15%}
+.section-head{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0 22px}.section-head:before,.section-head:after{content:"";height:2px;width:120px;background:linear-gradient(90deg,transparent,#147dff)}.section-head h2{font-size:23px;margin:0}.subjects{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}.subject{min-height:142px;border:1px solid var(--accent);border-radius:20px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 35%,#081943),#071638 78%);box-shadow:0 8px 22px #0003,inset 0 0 20px color-mix(in srgb,var(--accent) 14%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.2s}.subject:hover{transform:translateY(-5px);box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 28%,transparent)}.subject .ico{font-size:34px}.subject strong{font-size:16px}.subject small{color:#d9e7ff}
+.features{display:grid;grid-template-columns:1.2fr .9fr 1.2fr;gap:18px;margin:34px 0 24px}.panel{background:linear-gradient(145deg,#0c2457,#061437);border:1px solid #1769d8;border-radius:22px;padding:20px;min-height:180px;box-shadow:0 12px 30px #0002}.panel h3{margin:0 0 12px;font-size:19px}.motivation{display:flex;align-items:center;gap:15px}.trophy{font-size:68px}.motivation strong{color:#ffd35b;font-size:19px}.motivation p{margin:4px 0;color:#c5d5f2}.timer{text-align:center}.clock{font-size:42px;font-weight:800;letter-spacing:2px;margin:0 0 10px}.timer-controls{display:flex;justify-content:center;gap:8px}.timer-controls button,.chat-send{border:1px solid #2788ff;background:#0868e8;color:#fff;border-radius:18px;padding:8px 16px;font:700 13px inherit;cursor:pointer}.chat{display:flex;align-items:center;gap:12px}.bot{font-size:66px}.chat-main{flex:1}.chat-main p{color:#b7c9e9;margin:0 0 12px;font-size:13px}.chat-form{display:flex;gap:7px}.chat-form input{min-width:0;flex:1;border:1px solid #2465ba;background:#071a42;color:#fff;border-radius:16px;padding:10px;font:inherit}.chat-form input::placeholder{color:#93a9d1}.chat-note{font-size:11px;color:#91a8d1;margin-top:8px}
+footer{border-top:1px solid #1557ae;margin-top:28px;padding:18px 0;color:#aebfe0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;align-items:center}.social{display:flex;gap:18px;font-size:20px;color:#9bcaff}
+@media(max-width:900px){.links{gap:13px}.subjects{grid-template-columns:repeat(3,1fr)}.features{grid-template-columns:1fr 1fr}.features .chat-panel{grid-column:1/-1}}
+@media(max-width:620px){header{height:auto;padding:12px 0}.nav{flex-wrap:wrap}.links{order:3;width:100%;justify-content:space-between;gap:8px;font-size:12px}.brand{font-size:16px}.profile{font-size:12px}.hero{grid-template-columns:1fr;text-align:center;padding:28px 0}.hero-art{height:210px;order:2}.hero-copy p{font-size:14px}.subjects{grid-template-columns:repeat(2,1fr);gap:10px}.subject{min-height:125px}.features{grid-template-columns:1fr}.features .chat-panel{grid-column:auto}.section-head h2{font-size:19px}.foot{flex-direction:column}.panel{padding:17px}}
+</style>
 </head>
-<body></body>
-</html>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="brand-icon">🎓</span><span>منصة البكالوريا<small>معًا نحو النجاح</small></span></a>
+<nav class="links"><a href="#home">⌂ الرئيسية</a><a href="#subjects">▣ المواد</a><a href="#tools">✦ التحفيزات</a><a href="#tools">▤ الملخصات</a><a href="#chat">◉ الدردشة</a></nav>
+<div class="profile">◉ زياد　⌄</div>
+</div></header>
+<main class="wrap">
+<section class="hero" id="home">
+<div class="hero-art" aria-hidden="true"><div class="orbit"><div class="student">👨🏻‍🎓</div></div><div class="cap">🎓</div><div class="book-stack">📚</div><span class="spark s1">✦</span><span class="spark s2">✧</span></div>
+<div class="hero-copy"><h1>مرحبًا بك في<br><span>منصة البكالوريا!</span></h1><p>طوّر مستواك، حقق أهدافك.. كن الأفضل دائمًا</p><a class="primary" href="#subjects">ابدأ الآن　➜</a></div>
+</section>
+<section id="subjects"><div class="section-head"><h2>📘 اختر مادتك الدراسية</h2></div>
+<div class="subjects">
+<a class="subject" style="--accent:#258cff" href="#subjects"><span class="ico">📖</span><strong>اللغة العربية</strong><small>دخول المادة ←</small></a>
+<a class="subject" style="--accent:#168bff" href="#subjects"><span class="ico">🧮</span><strong>الرياضيات</strong><small>دخول المادة ←</small></a>
+<a class="subject" style="--accent:#ff315c" href="#subjects"><span class="ico">⚛️</span><strong>الفيزياء</strong><small>دخول المادة ←</small></a>
+<a class="subject" style="--accent:#ff922e" href="#subjects"><span class="ico">🌐</span><strong>الجغرافيا</strong><small>دخول المادة ←</small></a>
+<a class="subject" style="--accent:#00cba5" href="#subjects"><span class="ico">⚗️</span><strong>الكيمياء</strong><small>دخول المادة ←</small></a>
+<a class="subject" style="--accent:#934bff" href="#subjects"><span class="ico">💻</span><strong>الإعلام الآلي</strong><small>دخول المادة ←</small></a>
+</div></section>
+<section class="features" id="tools">
+<div class="panel motivation"><div class="trophy">🏆</div><div><strong>أنت قادر على تحقيق أحلامك</strong><p>كل خطوة صغيرة تقرّبك من النجاح.</p></div></div>
+<div class="panel timer"><h3>⏱ مؤقت المذاكرة</h3><div class="clock" id="clock">25:00</div><div class="timer-controls"><button id="start">ابدأ ▶</button><button id="pause">إيقاف مؤقت</button><button id="reset">إعادة</button></div></div>
+<div class="panel chat-panel" id="chat"><div class="chat"><div class="bot">🤖</div><div class="chat-main"><h3>تحدث مع البوت الذكي</h3><p>اسأل عن أي شيء في دروسك.. وسنساعدك على الفهم</p><form class="chat-form" id="chatForm"><input aria-label="سؤالك" placeholder="اكتب سؤالك هنا..." required><button class="chat-send">➤</button></form><div class="chat-note" id="chatNote">واجهة تجريبية — سيتم ربط المساعد لاحقًا.</div></div></div></div>
+</section>
+</main>
+<footer><div class="wrap foot"><div class="social"><span>▶</span><span>➤</span><span>◉</span></div><div>© منصة البكالوريا - جميع الحقوق محفوظة ❤️</div><div>⭐ معًا نحو النجاح</div></div></footer>
+<script>
+let remaining=1500, interval=null;const clock=document.getElementById('clock');function render(){clock.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}document.getElementById('start').onclick=()=>{if(interval)return;interval=setInterval(()=>{if(remaining>0){remaining--;render()}else{clearInterval(interval);interval=null;document.getElementById('chatNote').textContent='أحسنت! انتهت جلسة التركيز، خذ استراحة قصيرة.'}},1000)};document.getElementById('pause').onclick=()=>{clearInterval(interval);interval=null};document.getElementById('reset').onclick=()=>{clearInterval(interval);interval=null;remaining=1500;render()};document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();document.getElementById('chatNote').textContent='تم استلام سؤالك في النموذج التجريبي. ربط البوت يحتاج إعداد خدمة ذكاء اصطناعي.';e.target.reset()};
+</script>
+</body></html>
